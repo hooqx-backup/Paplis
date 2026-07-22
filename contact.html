@@ -131,20 +131,25 @@
 
           <div class="form-row">
             <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+971 50 123 4567" required />
+            </div>
+            <div class="form-group">
               <label for="company">Company (Optional)</label>
               <input type="text" id="company" name="company" />
             </div>
-            <div class="form-group">
-              <label for="reason">Reason for Contact</label>
-              <select id="reason" name="reason" required>
-                <option value="">Select an option</option>
-                <option value="investor">Investor Interest</option>
-                <option value="partnership">Partnership &amp; Supply</option>
-                <option value="general">General Inquiry</option>
-                <option value="media">Media</option>
-                <option value="careers">Careers</option>
-              </select>
-            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Reason for Contact</label>
+            <select id="reason" name="reason" required>
+              <option value="">Select an option</option>
+              <option value="investor">Investor Interest</option>
+              <option value="partnership">Partnership &amp; Supply</option>
+              <option value="general">General Inquiry</option>
+              <option value="media">Media</option>
+              <option value="careers">Careers</option>
+            </select>
           </div>
 
           <div class="form-group">
@@ -154,6 +159,7 @@
 
           <button type="submit" class="btn btn-primary">Send Message</button>
           <p class="form-status" id="contact-status"></p>
+          <p class="form-note">Submitting sends your message to our team on WhatsApp.</p>
         </form>
       </div>
     </div>
@@ -204,6 +210,7 @@
 
 <footer class="site-footer">
   <div class="container">
+    <div class="footer-glass">
     <div class="footer-top">
       <div class="footer-newsletter">
         <h3>Stay Close to the Build</h3>
@@ -218,7 +225,7 @@
       </div>
     </div>
 
-    <div class="footer-grid footer-grid-wide">
+    <div class="footer-grid">
       <div class="footer-col footer-col-brand" data-animate="fade-up">
         <div class="footer-logo">
           <img src="images/paplis-logo.png" alt="PAPLIS logo" />
@@ -227,28 +234,13 @@
         <p class="footer-tagline">Two engines. One platform. Built for scale.</p>
       </div>
       <div class="footer-col" data-animate="fade-up">
-        <h5>Company</h5>
+        <h5>Site</h5>
         <ul>
-          <li><a href="about.html">About / Why PAPLIS</a></li>
-          <li><a href="leadership.html">Leadership</a></li>
-          <li><a href="investors.html">Investors</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col" data-animate="fade-up">
-        <h5>What We Do</h5>
-        <ul>
+          <li><a href="index.html">Home</a></li>
           <li><a href="products.html">Products</a></li>
-          <li><a href="industries.html">Industries We Serve</a></li>
-
-        </ul>
-      </div>
-      <div class="footer-col" data-animate="fade-up">
-        <h5>Resources</h5>
-        <ul>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="investors.html">Funding &amp; Allocation</a></li>
-          <li><a href="how-we-operate.html">Operating Model</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div class="footer-col" data-animate="fade-up">
@@ -261,8 +253,12 @@
         </ul>
       </div>
     </div>
+    </div>
     <div class="footer-bottom">
       <span>&copy; PAPLIS. All rights reserved.</span>
+      <span class="footer-legal-links">
+        <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="cookies.html">Cookie Policy</a>
+      </span>
       <span>Pre-launch / capital-raise stage.</span>
     </div>
   </div>

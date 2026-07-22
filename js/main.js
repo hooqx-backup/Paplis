@@ -11,6 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqAccordion();
   initNewsletterForm();
   initBackToTop();
+  initProductCardTilt();
+  initReadingProgress();
+  initLegalToc();
+  initHeroTitleSwipe();
 });
 
 function initPageLoader() {
@@ -76,6 +80,8 @@ function initActiveNavLink() {
   });
 }
 
+const WHATSAPP_NUMBER = "917003634890"; // +91 70036 34890
+
 function initContactForm() {
   const form = document.querySelector("#contact-form");
   if (!form) return;
@@ -96,17 +102,51 @@ function initContactForm() {
       valid = false;
     }
 
+    const phone = form.querySelector("#phone");
+    if (phone && phone.value && !/^[+\d][\d\s-]{6,}$/.test(phone.value.trim())) {
+      valid = false;
+    }
+
     status.classList.remove("success", "error", "show");
     if (!valid) {
-      status.textContent = "Please fill in all required fields with a valid email.";
+      status.textContent = "Please fill in all required fields with a valid email and phone number.";
       status.classList.add("show", "error");
       return;
     }
 
-    status.textContent = "Thanks, your message has been noted. Our team will get back to you shortly.";
+    status.textContent = "Thanks, your message has been noted. Opening WhatsApp to send it to our team...";
     status.classList.add("show", "success");
+
+    const waUrl = buildWhatsAppUrl(form);
+    setTimeout(() => {
+      window.open(waUrl, "_blank", "noopener");
+    }, 700);
+
     form.reset();
   });
+}
+
+function buildWhatsAppUrl(form) {
+  const get = (name) => (form.querySelector(`[name="${name}"]`)?.value || "").trim();
+
+  const reasonSelect = form.querySelector("#reason");
+  const reasonText = reasonSelect && reasonSelect.selectedIndex > 0
+    ? reasonSelect.options[reasonSelect.selectedIndex].text
+    : "";
+
+  const lines = [
+    "New inquiry from the PAPLIS website:",
+    "",
+    `Name: ${get("name")}`,
+    `Email: ${get("email")}`,
+    `Phone: ${get("phone")}`,
+  ];
+  if (get("company")) lines.push(`Company: ${get("company")}`);
+  if (reasonText) lines.push(`Reason: ${reasonText}`);
+  lines.push("", `Message: ${get("message")}`);
+
+  const text = encodeURIComponent(lines.join("\n"));
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
 
 function initCarousel() {
@@ -255,6 +295,149 @@ function initBackToTop() {
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+}
+
+function initProductCardTilt() {
+  const cards = document.querySelectorAll(".card-grid-dense .card");
+  if (!cards.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+
+  const MAX_TILT_DEG = 8;
+  const LIFT_PX = 10;
+
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+
+      card.style.setProperty("--rx", `${(px - 0.5) * MAX_TILT_DEG * 2}deg`);
+      card.style.setProperty("--ry", `${(0.5 - py) * MAX_TILT_DEG * 2}deg`);
+      card.style.setProperty("--lift", `-${LIFT_PX}px`);
+      card.style.setProperty("--mx", `${px * 100}%`);
+      card.style.setProperty("--my", `${py * 100}%`);
+      card.classList.add("is-tilting");
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.classList.remove("is-tilting");
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--lift", "0px");
+    });
+  });
+}
+
+function initReadingProgress() {
+  const bar = document.querySelector("#reading-progress");
+  if (!bar) return;
+
+  function update() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    bar.style.width = pct + "%";
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
+function initLegalToc() {
+  const toc = document.querySelector(".legal-toc");
+  if (!toc) return;
+
+  const links = Array.from(toc.querySelectorAll("a"));
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  const indicator = toc.querySelector(".legal-toc-indicator");
+
+  function setActive(link) {
+    if (!link) return;
+    links.forEach((l) => l.classList.remove("active"));
+    link.classList.add("active");
+    if (indicator) {
+      indicator.style.transform = `translateY(${link.offsetTop}px)`;
+      indicator.style.height = link.offsetHeight + "px";
+    }
+  }
+
+  links.forEach((link) => {
+    link.addEventListener("click", () => setActive(link));
+  });
+
+  if (!("IntersectionObserver" in window) || !sections.length) {
+    setActive(links[0]);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const match = links.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+          if (match) setActive(match);
+        }
+      });
+    },
+    { rootMargin: "-110px 0px -70% 0px", threshold: 0 }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+  setActive(links[0]);
+}
+
+function initHeroTitleSwipe() {
+  const wrap = document.querySelector("#hero-title-swipe");
+  if (!wrap) return;
+
+  const lines = Array.from(wrap.querySelectorAll(".hero-title-line"));
+  if (lines.length < 2) return;
+
+  lines.forEach((line, i) => {
+    line.classList.add(i === 0 ? "is-active" : "is-waiting");
+  });
+
+  function lockHeight() {
+    const heights = lines.map((line) => {
+      const prevPosition = line.style.position;
+      line.style.position = "static";
+      const h = line.getBoundingClientRect().height;
+      line.style.position = prevPosition;
+      return h;
+    });
+    wrap.style.minHeight = Math.max(...heights) + "px";
+  }
+
+  lockHeight();
+  window.addEventListener("resize", lockHeight);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const ROTATE_MS = 2000;
+  const TRANSITION_MS = 650;
+  let activeIndex = 0;
+
+  setInterval(() => {
+    const current = lines[activeIndex];
+    const nextIndex = (activeIndex + 1) % lines.length;
+    const next = lines[nextIndex];
+
+    current.classList.remove("is-active");
+    current.classList.add("is-leaving");
+
+    next.classList.remove("is-waiting");
+    next.classList.add("is-active");
+
+    activeIndex = nextIndex;
+
+    setTimeout(() => {
+      current.classList.remove("is-leaving");
+      current.classList.add("is-waiting");
+    }, TRANSITION_MS);
+  }, ROTATE_MS);
 }
 
 function initRevealOnScroll() {
