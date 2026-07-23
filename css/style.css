@@ -457,6 +457,58 @@ section {
 /* ---------- Hero ---------- */
 .hero {
   padding: 72px 0 88px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient drifting background blobs, echoing the footer's blurred corner
+   glows so the hero doesn't read as flat next to it. Kept behind
+   .hero .container via stacking context + z-index. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.55;
+  will-change: transform;
+}
+.hero::before {
+  width: 480px;
+  height: 480px;
+  top: -160px;
+  left: -140px;
+  background: rgba(184, 134, 90, 0.35);
+  animation: hero-blob-drift-a 22s ease-in-out infinite alternate;
+}
+.hero::after {
+  width: 520px;
+  height: 520px;
+  top: -200px;
+  right: -160px;
+  background: rgba(63, 122, 86, 0.3);
+  animation: hero-blob-drift-b 26s ease-in-out infinite alternate;
+}
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes hero-blob-drift-a {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 34px) scale(1.1); }
+}
+@keyframes hero-blob-drift-b {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-36px, -44px) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
 }
 
 .hero-copy-center {
@@ -814,56 +866,121 @@ section {
   transform: translateY(-2px);
 }
 
-/* ---------- Industry tiles ---------- */
-.industry-grid {
+/* ---------- Industry photo cards ---------- */
+.industry-photo-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
-.industry-tile {
-  background: var(--white);
-  border: 1px solid var(--border);
+.industry-photo-card {
+  position: relative;
+  display: block;
   border-radius: var(--radius-md);
-  padding: 26px 18px;
-  text-align: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 0.8, 0.24, 1), box-shadow 0.35s ease;
 }
-.industry-tile:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--kraft-light);
+.industry-photo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
 }
 
-.industry-tile .icon-circle {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 14px;
+.industry-photo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 0.8, 0.24, 1);
+}
+.industry-photo-card:hover img {
+  transform: scale(1.08);
+}
+
+.industry-photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(20, 16, 12, 0.88) 0%, rgba(20, 16, 12, 0.35) 46%, rgba(20, 16, 12, 0.05) 68%, rgba(20, 16, 12, 0.3) 100%);
+  pointer-events: none;
+}
+
+.industry-photo-icon {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--kraft-tint);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  color: var(--kraft-dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
-  transition: transform 0.3s cubic-bezier(0.16, 0.8, 0.24, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 0.8, 0.24, 1), background 0.3s ease, color 0.3s ease;
 }
-.industry-tile:hover .icon-circle {
+.industry-photo-icon svg { width: 19px; height: 19px; }
+.industry-photo-card:hover .industry-photo-icon {
   transform: scale(1.12) rotate(-6deg);
+  background: var(--forest);
+  color: var(--white);
 }
 
-.industry-tile h4 {
+.industry-photo-body {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 18px;
+}
+.industry-photo-body h4 {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--forest);
+  color: var(--white);
+}
+.industry-photo-body p {
+  font-size: 0.8rem;
+  color: rgba(248, 243, 233, 0.82);
+  margin-top: 5px;
+}
+.industry-photo-cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--kraft-light);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.industry-photo-cta svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.industry-photo-card:hover .industry-photo-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+.industry-photo-card:hover .industry-photo-cta svg {
+  transform: translateX(3px);
 }
 
-.industry-tile span {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-  margin-top: 6px;
+@media (max-width: 980px) {
+  .industry-photo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .industry-photo-grid { grid-template-columns: 1fr; }
+  .industry-photo-card { aspect-ratio: 3 / 4; }
 }
 
 /* ---------- Process / Timeline ---------- */
@@ -2257,7 +2374,6 @@ section {
   .stats-strip { grid-template-columns: repeat(2, 1fr); }
   .stat-card { border-bottom: 1px solid var(--border); }
   .stat-card:nth-last-child(-n+2) { border-bottom: none; }
-  .industry-grid { grid-template-columns: repeat(3, 1fr); }
   .process-flow { grid-template-columns: repeat(3, 1fr); }
   .process-flow::before { display: none; }
   .leader-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2352,7 +2468,6 @@ section {
   }
   section { padding: 60px 0; }
   .stats-strip { grid-template-columns: 1fr 1fr; }
-  .industry-grid { grid-template-columns: repeat(2, 1fr); }
   .process-flow { grid-template-columns: 1fr 1fr; }
   .leader-grid { grid-template-columns: 1fr; }
   .advantage-grid { grid-template-columns: 1fr; }
