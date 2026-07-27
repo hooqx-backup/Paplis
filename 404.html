@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page Not Found | PAPLIS</title>
+<meta name="description" content="This page doesn't exist or has moved. Head back to PAPLIS to explore our sustainable packaging platform." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="images/paplis-logo.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .notfound-section {
+    min-height: calc(100vh - 400px);
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+  }
+  .notfound-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .notfound-glyph {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 28px;
+    user-select: none;
+  }
+  .notfound-glyph span {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(4.5rem, 14vw, 8rem);
+    color: var(--forest);
+    line-height: 1;
+  }
+  .notfound-glyph .bag-zero {
+    position: relative;
+    width: clamp(64px, 15vw, 110px);
+    height: clamp(78px, 18vw, 132px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: notfound-float 3.2s ease-in-out infinite;
+  }
+  .notfound-glyph .bag-zero svg {
+    width: 100%;
+    height: 100%;
+  }
+  @keyframes notfound-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .notfound-glyph .bag-zero { animation: none; }
+  }
+  .notfound-eyebrow { margin-bottom: 18px; }
+  .notfound-wrap h1 {
+    margin-bottom: 14px;
+  }
+  .notfound-wrap p.lead {
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto 34px;
+  }
+  .notfound-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 44px;
+  }
+  .notfound-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 8px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+  }
+  .notfound-links span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-right: 6px;
+  }
+  .notfound-links a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--forest);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--kraft-tint);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .notfound-links a:hover {
+    background: var(--forest);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+<body>
+
+<noscript><style>#page-loader { display: none; }</style></noscript>
+<div id="page-loader" class="page-loader" role="status" aria-live="polite">
+  <div class="page-loader-content">
+    <video class="page-loader-video" autoplay muted loop playsinline aria-hidden="true">
+      <source src="images/loader.webm" type="video/webm" />
+    </video>
+    <img src="images/paplis-logo.png" alt="" class="page-loader-logo" aria-hidden="true" />
+    <p class="page-loader-tagline" aria-hidden="true">
+      <span>Packaging</span>
+      <span>Tomorrow.</span>
+      <span class="is-accent">Naturally.</span>
+    </p>
+  </div>
+  <span class="sr-only">Loading PAPLIS&hellip;</span>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="nav-logo">
+      <img src="images/paplis-logo.png" alt="PAPLIS logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="industries.html">Industries</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="notfound-section">
+    <div class="container">
+      <div class="notfound-wrap">
+        <div class="notfound-glyph" aria-hidden="true">
+          <span>4</span>
+          <span class="bag-zero">
+            <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 40 L26 16 C27 10 32 6 38 6 L62 6 C68 6 73 10 74 16 L78 40 Z" fill="var(--kraft-tint)" stroke="var(--kraft-dark)" stroke-width="3"/>
+              <path d="M16 40 H84 L78 110 C77.5 114.5 73.7 118 69 118 L31 118 C26.3 118 22.5 114.5 22 110 L16 40 Z" fill="var(--kraft)" stroke="var(--kraft-dark)" stroke-width="3"/>
+              <path d="M38 6 C38 16 38 24 38 30" stroke="var(--forest)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M62 6 C62 16 62 24 62 30" stroke="var(--forest)" stroke-width="3" stroke-linecap="round"/>
+              <rect x="34" y="58" width="32" height="22" rx="3" fill="none" stroke="var(--forest)" stroke-width="3"/>
+              <path d="M40 58 v-4 a10 10 0 0 1 20 0 v4" stroke="var(--forest)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>4</span>
+        </div>
+
+        <span class="eyebrow notfound-eyebrow">Error 404</span>
+        <h1>This Page Hasn't Been Converted Yet</h1>
+        <p class="lead">The page you're looking for doesn't exist, or it's moved. Let's get you back to something real, our platform, our products, or the plan we're building toward.</p>
+
+        <div class="notfound-actions">
+          <a href="index.html" class="btn btn-primary">Back to Home</a>
+          <a href="contact.html" class="btn btn-outline">Contact Us</a>
+        </div>
+
+        <div class="notfound-links">
+          <span>Try instead:</span>
+          <a href="products.html">Products</a>
+          <a href="industries.html">Industries</a>
+          <a href="about.html">About</a>
+          <a href="investors.html">Investors</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-glass">
+    <div class="footer-top">
+      <div class="footer-newsletter">
+        <h3>Stay Close to the Build</h3>
+        <p>Get updates as PAPLIS moves from capital raise to commercial launch, no noise, just real milestones.</p>
+      </div>
+      <div>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="you@company.com" required aria-label="Email address" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-status" id="newsletter-status"></p>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col footer-col-brand" data-animate="fade-up">
+        <div class="footer-logo">
+          <img src="images/paplis-logo.png" alt="PAPLIS logo" />
+        </div>
+        <p>Packaging Tomorrow. Naturally. A sustainable packaging manufacturing platform building consumer packaging and speciality industrial paper bags at scale.</p>
+        <p class="footer-tagline">Complementary engines, a shared platform. Built for scale.</p>
+      </div>
+      <div class="footer-col" data-animate="fade-up">
+        <h5>Site</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col" data-animate="fade-up">
+        <h5>Get in Touch</h5>
+        <ul>
+          <li><a href="mailto:info@paplis.com">info@paplis.com</a></li>
+          <li>GCC &amp; South Asia operations</li>
+          <li>Facility location to be finalized</li>
+          <li>Open to investor &amp; partner conversations</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; PAPLIS. All rights reserved.</span>
+      <span class="footer-legal-links">
+        <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="cookies.html">Cookie Policy</a>
+      </span>
+      <span>Pre-launch / capital-raise stage.</span>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top"><span class="back-to-top-icon">&#8593;</span></button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
